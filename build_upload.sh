@@ -7,8 +7,8 @@
 #   ./build_upload.sh <FOLDER_ID> [FILE_ID]
 #
 # Examples:
-#   ./build_upload.sh 1BTZ3offlSOvIhVZQLVJiJEqut7toI7bV
-#   ./build_upload.sh 1BTZ3offlSOvIhVZQLVJiJEqut7toI7bV 1cwp1P62PX1iNKFKGyD5ToU6rm6ffG98O
+#   ./build_upload.sh 1KvhU3KDIveuSlwr-am2B1fKFaeqLojwU
+#   ./build_upload.sh 1KvhU3KDIveuSlwr-am2B1fKFaeqLojwU 19L-CsQx266SSmNEQ4MaNk9MaD2d1PYFA
 # =============================================================================
 
 set -e
@@ -32,8 +32,8 @@ if [ -z "$FOLDER_ID" ]; then
     echo "Usage: ./build_upload.sh <FOLDER_ID> [FILE_ID]"
     echo ""
     echo "Examples:"
-    echo "  ./build_upload.sh 1BTZ3offlSOvIhVZQLVJiJEqut7toI7bV"
-    echo "  ./build_upload.sh 1BTZ3offlSOvIhVZQLVJiJEqut7toI7bV <FILE_ID>"
+    echo "  ./build_upload.sh 1KvhU3KDIveuSlwr-am2B1fKFaeqLojwU"
+    echo "  ./build_upload.sh 1KvhU3KDIveuSlwr-am2B1fKFaeqLojwU <FILE_ID>"
     exit 1
 fi
 
