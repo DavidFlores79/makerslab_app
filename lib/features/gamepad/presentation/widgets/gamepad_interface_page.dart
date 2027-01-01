@@ -400,7 +400,7 @@ class _GamepadConnectedViewState extends State<_GamepadConnectedView> {
           child: Center(
             child: IconButton(
               tooltip: 'Mostrar sliders',
-              icon: const Icon(Icons.tune, color: Colors.white54, size: 20),
+              icon: const Icon(Icons.tune),
               onPressed: () => _showSliderBottomSheet(context),
             ),
           ),
@@ -455,7 +455,6 @@ class _GamepadConnectedViewState extends State<_GamepadConnectedView> {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.grey[900],
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
@@ -782,6 +781,7 @@ class _SliderSheetState extends State<_SliderSheet> {
   @override
   Widget build(BuildContext context) {
     const labels = ['SL1', 'SL2', 'SL3'];
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -793,7 +793,7 @@ class _SliderSheetState extends State<_SliderSheet> {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: Colors.white24,
+              color: colorScheme.onSurfaceVariant,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -805,7 +805,10 @@ class _SliderSheetState extends State<_SliderSheet> {
                   width: 32,
                   child: Text(
                     labels[i],
-                    style: const TextStyle(fontSize: 12, color: Colors.white70),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
                 Expanded(
@@ -828,7 +831,10 @@ class _SliderSheetState extends State<_SliderSheet> {
                   child: Text(
                     '${_values[i].round()}',
                     textAlign: TextAlign.right,
-                    style: const TextStyle(fontSize: 12, color: Colors.white70),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ],
