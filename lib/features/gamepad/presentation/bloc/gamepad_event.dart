@@ -1,3 +1,6 @@
+// ABOUTME: Gamepad BLoC events for joystick direction changes, button presses, and internal stream events.
+// ABOUTME: Public events are dispatched from the UI; private (_) events are internal to GamepadBloc.
+
 part of 'gamepad_bloc.dart';
 
 abstract class GamepadEvent {}
@@ -38,9 +41,13 @@ class _GamepadStreamFailed extends GamepadEvent {
 }
 
 /// Evento disparado al mover un slider del gamepad.
-/// `sliderId` es el índice del slider (1-based), `value` el valor entero enviado.
+/// [sliderId] identifica el slider (1, 2 o 3).
+/// [value] es el valor entero 0–255 a enviar al dispositivo.
 class GamepadSliderChanged extends GamepadEvent {
   final int sliderId;
   final int value;
   GamepadSliderChanged({required this.sliderId, required this.value});
 }
+
+/// Evento interno: el dispositivo respondió 'K' al heartbeat.
+class _GamepadHeartbeatBeat extends GamepadEvent {}
