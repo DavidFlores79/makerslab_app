@@ -173,7 +173,7 @@ class AuthRepositoryImpl extends BaseRepository implements AuthRepository {
     required String userId,
     required String code,
   }) {
-    debugPrint('>>> confirmSignUp: userId=$userId, code=$code');
+    debugPrint('>>> confirmSignUp: userId=$userId');
     return safeCall<LoginResponseModel>(() async {
       final response = await remoteDataSource.confirmSignUp(
         userId: userId,
