@@ -35,6 +35,8 @@ class AuthError extends AuthState {
 
 class Unauthenticated extends AuthState {}
 
+class SessionExpired extends Unauthenticated {}
+
 class SessionClosed extends AuthState {}
 
 class AuthSessionValid extends AuthState {}

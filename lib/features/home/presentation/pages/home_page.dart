@@ -24,6 +24,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   bool _hasShownSnackbar = false;
+  bool _reloadOnSignIn = false;
   DateTime? _lastResumeTime;
 
   @override
@@ -125,13 +126,25 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   // Reset flag when user authenticates
                   debugPrint('>>> Authenticated - resetting snackbar flag');
                   _hasShownSnackbar = false;
+
+                  // The expired session left only the local modules in the menu
+                  if (_reloadOnSignIn) {
+                    _reloadOnSignIn = false;
+                    context.read<HomeBloc>().add(LoadHomeData());
+                  }
                 }
 
-                if (authState is SessionClosed) {
+                if (authState is SessionClosed || authState is SessionExpired) {
                   if (!context.mounted) return;
                   debugPrint('>>> SessionClosed - reloading home data');
                   //reload menu items
                   context.read<HomeBloc>().add(LoadHomeData());
+                }
+
+                // MainShell shows its own message for an expired session
+                if (authState is SessionExpired) {
+                  _reloadOnSignIn = true;
+                  return;
                 }
 
                 // Show snackbar once when unauthenticated

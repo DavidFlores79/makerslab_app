@@ -18,6 +18,7 @@ import '../core/domain/usecases/bluetooth/discover_devices.dart';
 import '../core/domain/usecases/bluetooth/get_bluetooth_data_stream.dart';
 import '../core/domain/usecases/bluetooth/send_bluetooth_string.dart';
 import '../core/network/dio_client.dart';
+import '../core/network/session_expired_notifier.dart';
 import '../core/domain/repositories/file_sharing_repository.dart';
 import '../core/data/services/bluetooth_service.dart';
 import '../core/data/services/file_sharing_service.dart';
@@ -135,10 +136,13 @@ Future<void> setupLocator() async {
   // Bluetooth Service
   getIt.registerLazySingleton(() => BluetoothService());
 
+  getIt.registerLazySingleton(() => SessionExpiredNotifier());
+
   // Dio client
   getIt.registerLazySingleton<Dio>(() {
     final dioClient = DioClient(
       secureStorage: getIt(),
+      sessionExpiredNotifier: getIt(),
       // baseUrl optional override
     );
     return dioClient.dio;
@@ -391,6 +395,7 @@ Future<void> setupLocator() async {
       logoutUser: getIt(),
       signinWithPhone: getIt(),
       updateProfile: getIt(),
+      sessionExpiredNotifier: getIt(),
     ),
   );
 

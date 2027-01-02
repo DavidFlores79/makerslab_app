@@ -128,6 +128,7 @@
   "profile_register_success_label": "Registro de perfil exitoso",
   "remittance_collected_label": "Su remesa {reference} ha sido cobrada",
   "session_expired_label": "La sesión se cerró por inactividad",
+  "session_expired_sign_in_label": "Tu sesión expiró. Inicia sesión de nuevo.",
   "transactional_profile_register_label": "Registro de perfil transaccional exitoso",
   "identification_data_register_label": "Registro de datos de identificación exitoso",
   "new_remittance_to_pay_label": "Usted tiene una nueva remesa por cobrar",
