@@ -299,7 +299,7 @@ class _OtpPageState extends State<OtpPage> {
         _otpBloc.add(OtpCodeChanged(value));
       },
       onCompleted: (value) {
-        debugPrint('OTP code completed: $value');
+        debugPrint('OTP code completed');
         if (widget.isForRegistration) {
           _otpBloc.add(
             OtpVerifyRegistration(registrationId: widget.id, otp: value),

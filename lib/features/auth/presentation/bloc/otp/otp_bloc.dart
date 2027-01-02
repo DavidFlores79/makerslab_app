@@ -118,9 +118,7 @@ class OtpBloc extends Bloc<OtpEvent, OtpState> {
     OtpConfirmPressed event,
     Emitter<OtpState> emit,
   ) async {
-    debugPrint(
-      '>>> OtpConfirmPressed para userId: ${event.id} con código: ${event.code}',
-    );
+    debugPrint('>>> OtpConfirmPressed para userId: ${event.id}');
     if (state is! OtpInitial) {
       emit(OtpLoading());
     } else {
@@ -128,7 +126,6 @@ class OtpBloc extends Bloc<OtpEvent, OtpState> {
     }
 
     try {
-      debugPrint('>>> Código a enviar: ${event.code}');
       final Either<Failure, LoginResponseModel> result = await confirmSignUp
           .call(userId: event.id, code: event.code);
 
@@ -159,7 +156,7 @@ class OtpBloc extends Bloc<OtpEvent, OtpState> {
     Emitter<OtpState> emit,
   ) async {
     debugPrint(
-      '>>> OtpVerifyRegistration for registrationId: ${event.registrationId} with OTP: ${event.otp}',
+      '>>> OtpVerifyRegistration for registrationId: ${event.registrationId}',
     );
     emit(OtpLoading());
 

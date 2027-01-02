@@ -46,10 +46,8 @@ class AuthInterceptor extends Interceptor {
         final token = await secureStorage.read(
           key: SecureStorageKeys.accessToken,
         );
-        debugPrint(
-          ">>> Adding auth token to request: ${token?.substring(0, 20)}...",
-        );
         if (token != null && token.isNotEmpty) {
+          debugPrint(">>> Adding auth token to request");
           options.headers['Authorization'] = 'Bearer $token';
         }
       } catch (_) {

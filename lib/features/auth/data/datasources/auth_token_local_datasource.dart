@@ -43,8 +43,9 @@ class AuthTokenLocalDataSourceImpl implements AuthTokenLocalDataSource {
   @override
   Future<bool> hasValidTokenStored() async {
     final token = await secureStorage.read(SecureStorageKeys.accessToken);
-    debugPrint(">>> hasTokenStored: $token");
-    if (token == null || token.isEmpty) return false;
+    final hasToken = token != null && token.isNotEmpty;
+    debugPrint(">>> hasTokenStored: $hasToken");
+    if (!hasToken) return false;
     return !_isJwtExpired(token);
   }
 
@@ -67,7 +68,8 @@ class AuthTokenLocalDataSourceImpl implements AuthTokenLocalDataSource {
       );
       return expiry.isBefore(DateTime.now().toUtc());
     } catch (e) {
-      debugPrint('Error decodificando JWT: $e');
+      // The exception text can quote the token content
+      debugPrint('Error decodificando JWT: ${e.runtimeType}');
       return true;
     }
   }

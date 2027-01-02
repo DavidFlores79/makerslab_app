@@ -28,12 +28,12 @@ class DioClient {
     );
     // dio.interceptors.add(SimpleLoggingInterceptor());
     dio.interceptors.add(ErrorInterceptor());
-    // Enable detailed logging for debugging
+    // Headers and bodies carry tokens, passwords and OTP codes: never log them
     dio.interceptors.add(
       LogInterceptor(
-        requestBody: true,
-        responseBody: true,
-        requestHeader: true,
+        requestBody: false,
+        responseBody: false,
+        requestHeader: false,
         responseHeader: false,
         error: true,
       ),

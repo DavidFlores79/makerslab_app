@@ -155,7 +155,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       data: {'phone': phone},
     );
 
-    debugPrint('>>> forgotPassword response: ${response.data}');
+    debugPrint('>>> forgotPassword response: ${response.statusCode}');
 
     return ForgotPasswordResponseModel.fromJson(response.data);
   }
