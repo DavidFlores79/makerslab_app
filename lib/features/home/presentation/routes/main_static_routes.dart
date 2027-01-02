@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../di/service_locator.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
-import '../../../auth/presentation/bloc/auth_state.dart';
 import '../../../auth/presentation/pages/login_page.dart';
 import '../../../chat/presentation/bloc/chat_bloc.dart';
 import '../../../chat/presentation/pages/chat_page.dart';
@@ -22,13 +21,11 @@ final mainStaticRoutes = [
   GoRoute(
     path: ChatPage.routeName,
     name: ChatPage.routeName,
+    redirect: (context, state) async {
+      final hasSession = await context.read<AuthBloc>().hasActiveSession();
+      return hasSession ? null : LoginPage.routeName;
+    },
     builder: (context, state) {
-      final isLoggedIn = context.read<AuthBloc>().state is Authenticated;
-
-      if (!isLoggedIn) {
-        return LoginPage();
-      }
-
       return BlocProvider(
         create: (_) => getIt<ChatBloc>(),
         child: const ChatPage(),

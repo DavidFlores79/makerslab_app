@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/network/session_expired_notifier.dart';
 import '../../domain/usecases/check_session.dart';
 import '../../domain/usecases/get_user_from_cache.dart';
 import '../../domain/usecases/login_user.dart';
@@ -23,6 +26,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final GetUserFromCache getUserFromCache;
   final LogoutUser logoutUser;
   final UpdateProfile updateProfile;
+  late final StreamSubscription<void> _sessionExpiredSubscription;
 
   AuthBloc({
     required this.loginUser,
@@ -34,6 +38,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required this.getUserFromCache,
     required this.logoutUser,
     required this.updateProfile,
+    required SessionExpiredNotifier sessionExpiredNotifier,
   }) : super(AuthInitial()) {
     debugPrint('>>> AuthBloc creado');
     on<LoginRequested>(_onLoginRequested);
@@ -46,6 +51,35 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<RegistrationConfirmed>(_onRegistrationConfirmed);
     on<AuthUserChanged>(_onAuthUserChanged);
     on<UpdateProfileRequested>(_onUpdateProfileRequested);
+    on<SessionExpirationDetected>(_onSessionExpirationDetected);
+    _sessionExpiredSubscription = sessionExpiredNotifier.stream.listen(
+      (_) => add(SessionExpirationDetected()),
+    );
+  }
+
+  /// Checks the stored token, closing the session when it has expired
+  Future<bool> hasActiveSession() async {
+    if (state is! Authenticated) return false;
+    if (await checkSession()) return true;
+    if (!isClosed) add(SessionExpirationDetected());
+    return false;
+  }
+
+  Future<void> _onSessionExpirationDetected(
+    SessionExpirationDetected event,
+    Emitter<AuthState> emit,
+  ) async {
+    if (state is Unauthenticated) return;
+    await logoutUser();
+    // Several requests can fail at once; only the first one closes the session
+    if (state is Unauthenticated) return;
+    emit(SessionExpired());
+  }
+
+  @override
+  Future<void> close() {
+    _sessionExpiredSubscription.cancel();
+    return super.close();
   }
 
   Future<void> _onLoginRequested(

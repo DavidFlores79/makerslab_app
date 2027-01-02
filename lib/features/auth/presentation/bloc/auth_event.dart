@@ -16,6 +16,8 @@ class SigninWithPhoneRequested extends AuthEvent {
 
 class LogoutRequested extends AuthEvent {}
 
+class SessionExpirationDetected extends AuthEvent {}
+
 class RegisterRequested extends AuthEvent {
   final String name;
   final String phone;

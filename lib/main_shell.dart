@@ -1,7 +1,12 @@
 // lib/main_shell.dart
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'core/app_keys.dart';
+import 'core/ui/snackbar_service.dart';
+import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/auth/presentation/bloc/auth_state.dart';
 import 'shared/widgets/app_drawer.dart';
 import 'shared/widgets/index.dart';
 
@@ -29,7 +34,15 @@ class MainShell extends StatelessWidget {
     return Scaffold(
       key: mainScaffoldKey,
       drawer: PxAppDrawer(),
-      body: child,
+      body: BlocListener<AuthBloc, AuthState>(
+        listenWhen: (_, state) => state is SessionExpired,
+        listener:
+            (context, _) => SnackbarService().show(
+              message:
+                  AppLocalizations.of(context)!.session_expired_sign_in_label,
+            ),
+        child: child,
+      ),
       bottomNavigationBar: showBottomBar ? PxBottomNavigationBar() : null,
     );
   }

@@ -129,6 +129,7 @@
   "profile_register_success_label": "Profile registration successful",
   "remittance_collected_label": "Your remittance {reference} has been collected",
   "session_expired_label": "Session closed due to inactivity",
+  "session_expired_sign_in_label": "Your session expired. Please sign in again.",
   "transactional_profile_register_label": "Transactional profile registration successful",
   "identification_data_register_label": "Identification data registration successful",
   "new_remittance_to_pay_label": "You have a new remittance to collect",
